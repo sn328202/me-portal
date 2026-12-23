@@ -4,6 +4,7 @@ import { format, parseISO } from 'date-fns';
 import { GiWorld, GiHouse, GiPositionMarker, GiEmptyHourglass } from 'react-icons/gi';
 import { timeLabel } from '../utils/timeline';
 import { cityLabelOn } from '../utils/tripLegs';
+import { describeCode, dressFor, sourceLabel } from '../utils/weather';
 import '../styles/SharedTrip.css';
 
 /**
@@ -39,6 +40,25 @@ const Stop = ({ item }) => {
                 {item.notes && <span className="shared__notes">{item.notes}</span>}
             </span>
         </li>
+    );
+};
+
+/* The day's weather, for whoever is packing. A ten-year average is labelled
+   as one: a friend reading "88°" for a date three weeks out should know it is
+   what that week is usually like, not a forecast. */
+const Weather = ({ weather }) => {
+    if (!weather || weather.high == null) return null;
+    const { label, icon } = describeCode(weather.code);
+    const dress = dressFor(weather.high, weather.low);
+    return (
+        <p className="shared__weather" title={sourceLabel(weather) || ''}>
+            <span aria-hidden="true">{icon}</span>
+            <strong>{Math.round(weather.high)}°</strong>
+            {weather.low != null && <span className="shared__low"> / {Math.round(weather.low)}°F</span>}
+            {label !== '—' && <span> · {label}</span>}
+            {weather.source === 'normal' && <em className="shared__typical">typical for these dates</em>}
+            {dress && <span className="shared__dress">{dress}</span>}
+        </p>
     );
 };
 
@@ -145,6 +165,7 @@ const SharedTrip = () => {
                             <header>
                                 <h2>{day(d.date)}</h2>
                                 {city && <p className="shared__city">{city}</p>}
+                                <Weather weather={d.weather} />
                             </header>
                             {stops.length ? (
                                 <ul className="shared__stops">

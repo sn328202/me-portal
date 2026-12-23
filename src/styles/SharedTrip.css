@@ -128,6 +128,26 @@
 
 .shared__city { margin: 0; color: var(--ink-soft); font-size: 0.85rem; }
 
+.shared__weather {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.35rem;
+    margin: 0.3rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+.shared__weather strong { color: var(--ink); }
+.shared__typical {
+    padding: 0 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-style: normal;
+}
+/* Its own line: it is the part a packer actually acts on. */
+.shared__dress { flex-basis: 100%; font-style: italic; }
+
 .shared__stops { margin: 0.75rem 0 0; padding: 0; list-style: none; }
 
 /* Time in a fixed column so a day reads down its own left edge. */
